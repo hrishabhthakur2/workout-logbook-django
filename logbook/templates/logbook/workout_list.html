@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Workouts</title>
+</head>
+<body>
+    <h1>My Workouts</h1>
+
+    {% for workout in workouts %}
+        <p>
+            <a href="{% url 'workout_detail_view' workout.id %}">
+                {{ workout.workout_name }} - {{ workout.date }}
+            </a>
+        </p>
+    {% empty %}
+        <p>No workouts yet.</p>
+    {% endfor %}
+
+    <br>
+    <a href="{% url 'workout_create_view' %}">Create Workout</a>
+</body>
+</html>

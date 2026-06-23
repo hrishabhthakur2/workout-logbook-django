@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Workout</title>
+</head>
+<body>
+    <h1>Create Workout</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="workout_name">Workout Name:</label>
+        <input type="text" id="workout_name" name="workout_name" required>
+        <br><br>
+        <button type="submit">Save</button>
+    </form>
+
+    <br>
+    <a href="{% url 'workout_list_view' %}">Back to Workouts</a>
+</body>
+</html>

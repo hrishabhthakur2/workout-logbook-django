@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ workout.workout_name }}</title>
+</head>
+<body>
+    <h1>{{ workout.workout_name }}</h1>
+    <p>{{ workout.date }}</p>
+
+    {% for set in workout.sets.all %}
+        <p>{{ set.exercise }} — {{ set.weight }}kg x {{ set.reps }} @ {{ set.rir }} RIR</p>
+    {% empty %}
+        <p>No sets yet.</p>
+    {% endfor %}
+
+    <br>
+    <a href="{% url 'add_set_view' workout.id %}">Add Set</a>
+    &nbsp;|&nbsp;
+    <a href="{% url 'workout_list_view' %}">Back to Workouts</a>
+</body>
+</html>

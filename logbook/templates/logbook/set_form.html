@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Set</title>
+</head>
+<body>
+    <h1>Add Set to {{ workout.workout_name }}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="exercise">Exercise:</label>
+        <input type="text" id="exercise" name="exercise" required>
+        <br><br>
+
+        <label for="weight">Weight (kg):</label>
+        <input type="number" id="weight" name="weight" step="0.5" required>
+        <br><br>
+
+        <label for="reps">Reps:</label>
+        <input type="number" id="reps" name="reps" required>
+        <br><br>
+
+        <label for="rir">RIR:</label>
+        <input type="number" id="rir" name="rir" required>
+        <br><br>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <br>
+    <a href="{% url 'workout_detail_view' workout.id %}">Back to Workout</a>
+</body>
+</html>
